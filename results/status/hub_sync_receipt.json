@@ -1,0 +1,21 @@
+﻿{
+    "status":  "synced",
+    "host":  "LAPTOP-R77M5D6M",
+    "repo":  "new",
+    "branch":  "arena/01a0a839-new",
+    "source_commit":  "0c1f015fab063edd7d10e787d8d2608b55b1a4b6",
+    "synced_at_utc":  "2026-12-15T07:24:44Z",
+    "synced_at_local":  "2026-12-15 15:24:44",
+    "poll_interval_sec":  15,
+    "local_results_dir":  "E:\\0github\\results\\new-01a0a839-new",
+    "synced_files_count":  8,
+    "tasks_executed_count":  0,
+    "tasks_all_ok":  true,
+    "tasks_executed":  [
+
+                       ],
+    "copied_targets":  [
+
+                       ],
+    "mode":  "auto-poll-exec-and-sync-zero-window-v4.0"
+}
