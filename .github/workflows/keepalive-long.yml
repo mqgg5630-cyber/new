@@ -1,0 +1,28 @@
+name: keepalive-long
+
+# GitHub's scheduled crons are best-effort and often dropped, so a single 5-minute
+# ping cannot be trusted. This job holds the Render service awake by pinging it
+# every 5 minutes for 5h45m, covering the gap until the next scheduled run.
+on:
+  schedule:
+    - cron: "7 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keepalive-long
+  cancel-in-progress: false
+
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Ping free-llm-proxy every 5 minutes
+        run: |
+          for i in $(seq 1 69); do
+            curl -fsS --max-time 30 https://free-llm-proxy.onrender.com/ > /dev/null || true
+            sleep 300
+          done
