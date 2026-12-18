@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 PROXY_KEY = os.environ.get("PROXY_KEY", "")
 PROVIDERS = [
     # name, base, key env, default model ("auto" = pick from /models)
-    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", os.environ.get("GEMINI_MODEL", "gemini-flash-latest")),
+    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")),
     ("groq", "https://api.groq.com/openai/v1", "GROQ_API_KEY", os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")),
     ("openrouter", "https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", os.environ.get("OPENROUTER_MODEL", "openrouter/free")),
     ("kilo", "https://ai-gateway.kilo.ai/api/v1", "KILO_API_KEY", os.environ.get("KILO_MODEL", "kilo-auto/free")),
