@@ -1,19 +1,17 @@
 name: keepalive-long
 
-# GitHub's scheduled crons are best-effort and often dropped, so a single 5-minute
-# ping cannot be trusted. This job holds the Render service awake by pinging it
-# every 5 minutes for 5h45m, covering the gap until the next scheduled run.
+# Render free web services sleep after 15 minutes without traffic.
+# GitHub's scheduled crons are best-effort and often delayed or dropped, so one
+# 5h45m job every 6 hours leaves multi-hour gaps. Two overlapping schedules,
+# offset by 3 hours, keep the free LLM proxy awake around the clock.
 on:
   schedule:
     - cron: "7 */6 * * *"
+    - cron: "37 3-21/6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: keepalive-long
-  cancel-in-progress: false
 
 jobs:
   hold:
